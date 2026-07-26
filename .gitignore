@@ -1,8 +1,22 @@
+# Operating system files
 .DS_Store
 Thumbs.db
+desktop.ini
 
+# Logs and temporary files
 *.log
+*.tmp
+*.bak
+*~
 
-node_modules
+# Neovim generated data
+nvim/.luarc.json
 
-lazy
+# Secrets and local overrides
+.env
+.env.*
+*.local.ps1
+secrets.ps1
+
+# Windows Terminal backups
+windows-terminal/state.json
