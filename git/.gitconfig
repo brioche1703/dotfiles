@@ -1,0 +1,11 @@
+[user]
+	name = brioche1703
+	email = kevin.meniel@gmail.com
+[init]
+	defaultBranch = main
+[core]
+	editor = nvim
+[pull]
+	rebase = false
+[fetch]
+	prune = true

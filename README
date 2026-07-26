@@ -1,0 +1,22 @@
+# Kevin's Dotfiles
+
+Development environment for Windows 11.
+
+## Includes
+
+- Neovim
+- PowerShell 7
+- Windows Terminal
+- Git
+- Starship
+- Mason
+- LSP
+- Treesitter
+
+## Installation
+
+Run
+
+```powershell
+.\install.ps1
+```
