@@ -1,13 +1,60 @@
+local transparent_groups = {
+	"Normal",
+	"NormalNC",
+	"NormalFloat",
+	"SignColumn",
+	"EndOfBuffer",
+	"MsgArea",
+	"NeoTreeNormal",
+	"NeoTreeNormalNC",
+	"SnacksExplorerNormal",
+}
+
+local function apply_transparency()
+	for _, group in ipairs(transparent_groups) do
+		vim.api.nvim_set_hl(0, group, { bg = "none" })
+	end
+end
+
 return {
+	{
+		"LazyVim/LazyVim",
+		opts = {
+			colorscheme = "tokyonight",
+		},
+	},
+
+	{
+		"folke/tokyonight.nvim",
+		lazy = false,
+		priority = 1000,
+		init = function()
+			local group = vim.api.nvim_create_augroup("TransparentBackground", {
+				clear = true,
+			})
+
+			vim.api.nvim_create_autocmd("ColorScheme", {
+				group = group,
+				callback = apply_transparency,
+			})
+
+			if vim.g.colors_name then
+				apply_transparency()
+			end
+		end,
+		opts = {
+			style = "night",
+			transparent = false,
+		},
+	},
+
 	{
 		"folke/snacks.nvim",
 		priority = 1000,
 		lazy = false,
-
 		opts = {
 			dashboard = {
 				enabled = true,
-
 				preset = {
 					header = [[
 ███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗
@@ -17,7 +64,6 @@ return {
 ██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║
 ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝     ╚═╝
           ]],
-
 					keys = {
 						{
 							icon = "󰃭 ",
@@ -84,7 +130,6 @@ return {
 						},
 					},
 				},
-
 				sections = {
 					{ section = "header" },
 					{ section = "keys", gap = 1, padding = 1 },
@@ -98,6 +143,119 @@ return {
 					{ section = "startup" },
 				},
 			},
+			explorer = {
+				enabled = true,
+			},
+			picker = {
+				layout = {
+					preset = "ivy",
+				},
+			},
+			image = {
+				enabled = true,
+				force = true,
+				doc = {
+					enabled = true,
+					inline = false,
+					float = true,
+				},
+			},
+		},
+		keys = {
+			{
+				"<leader>ih",
+				function()
+					Snacks.image.hover()
+				end,
+				desc = "Hover image",
+			},
+		},
+	},
+
+	{
+		"nvim-lualine/lualine.nvim",
+		opts = function(_, opts)
+			opts.options = opts.options or {}
+			opts.sections = opts.sections or {}
+
+			opts.options.component_separators = {
+				left = "│",
+				right = "│",
+			}
+			opts.options.section_separators = {
+				left = "",
+				right = "",
+			}
+			opts.sections.lualine_c = {
+				{
+					"filename",
+					path = 1,
+					symbols = {
+						modified = " ●",
+						readonly = " ",
+						unnamed = "[No Name]",
+					},
+				},
+			}
+
+			return opts
+		end,
+	},
+
+	{
+		"folke/noice.nvim",
+		opts = {
+			presets = {
+				command_palette = true,
+				long_message_to_split = true,
+				lsp_doc_border = true,
+			},
+		},
+	},
+
+	{
+		"lukas-reineke/indent-blankline.nvim",
+		main = "ibl",
+		opts = {
+			indent = {
+				char = "│",
+			},
+			scope = {
+				enabled = true,
+			},
+		},
+	},
+
+	{
+		"HiPhish/rainbow-delimiters.nvim",
+	},
+
+	{
+		"MeanderingProgrammer/render-markdown.nvim",
+		ft = { "markdown" },
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+		},
+		opts = {
+			win_options = {
+				conceallevel = {
+					default = 0,
+					rendered = 2,
+				},
+				concealcursor = {
+					default = "",
+					rendered = "nc",
+				},
+			},
+		},
+	},
+
+	{
+		"folke/which-key.nvim",
+		event = "VeryLazy",
+		opts = {
+			preset = "modern",
+			delay = 300,
 		},
 	},
 }

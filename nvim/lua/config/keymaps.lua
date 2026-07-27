@@ -136,18 +136,3 @@ vim.keymap.set("n", "<leader>wK", notes.find_knowledge, {
 	desc = "Find work knowledge",
 })
 -- ------------------------------------------------
-
--- DASHBOARD
-vim.keymap.set("n", "<leader>h", function()
-	Snacks.dashboard()
-end, {
-	desc = "Open dashboard",
-})
--- ------------------------------------------------
-
--- IMAGE SUPPORT
-
-vim.keymap.set("n", "<leader>ih", function()
-	Snacks.image.hover()
-end, { desc = "Preview image" })
--- ------------------------------------------------
