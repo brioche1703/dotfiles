@@ -1,83 +1,89 @@
 return {
-    {
-        "mason-org/mason.nvim",
-        opts = {},
-    },
+	{
+		"mason-org/mason.nvim",
+		opts = {},
+	},
 
-    {
-        "neovim/nvim-lspconfig",
-    },
+	{
+		"neovim/nvim-lspconfig",
+	},
 
-    {
-        "mason-org/mason-lspconfig.nvim",
+	{
+		"mason-org/mason-lspconfig.nvim",
 
-        dependencies = {
-            "mason-org/mason.nvim",
-            "neovim/nvim-lspconfig",
-            "saghen/blink.cmp",
-        },
+		dependencies = {
+			"mason-org/mason.nvim",
+			"neovim/nvim-lspconfig",
+			"saghen/blink.cmp",
+		},
 
-        opts = {
-            ensure_installed = {
-                "clangd",
-                "basedpyright",
-                "lua_ls",
-                "cmake",
-            },
+		opts = {
+			ensure_installed = {
+				"clangd",
+				"basedpyright",
+				"lua_ls",
+				"cmake",
+			},
 
-            automatic_enable = false,
-        },
+			diagnostics = {
+				float = {
+					border = "rounded",
+					source = "if_many",
+				},
+			},
 
-        config = function(_, opts)
-            require("mason-lspconfig").setup(opts)
+			automatic_enable = false,
+		},
 
-            local capabilities =
-                require("blink.cmp").get_lsp_capabilities()
+		config = function(_, opts)
+			require("mason-lspconfig").setup(opts)
 
-            local servers = {
-                clangd = {},
-                basedpyright = {},
-                cmake = {},
+			local capabilities = require("blink.cmp").get_lsp_capabilities()
 
-                lua_ls = {
-                    settings = {
-                        Lua = {
-                            diagnostics = {
-                                globals = {
-                                    "vim",
-                                },
-                            },
+			local servers = {
+				clangd = {},
+				basedpyright = {},
+				cmake = {},
 
-                            workspace = {
-                                checkThirdParty = false,
-                            },
-                        },
-                    },
-                },
-            }
+				lua_ls = {
+					settings = {
+						Lua = {
+							diagnostics = {
+								globals = {
+									"vim",
+								},
+							},
 
-            for server, config in pairs(servers) do
-                config.capabilities = capabilities
+							workspace = {
+								checkThirdParty = false,
+							},
+						},
+					},
+				},
+			}
 
-                vim.lsp.config(server, config)
-                vim.lsp.enable(server)
-            end
-        end,
-    },
+			for server, config in pairs(servers) do
+				config.capabilities = capabilities
 
-    {
-        "WhoIsSethDaniel/mason-tool-installer.nvim",
+				vim.lsp.config(server, config)
+				vim.lsp.enable(server)
+			end
+		end,
+	},
 
-        dependencies = {
-            "mason-org/mason.nvim",
-        },
+	{
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
 
-        opts = {
-            ensure_installed = {
-                "clang-format",
-                "stylua",
-                "ruff",
-            },
-        },
-    },
+		dependencies = {
+			"mason-org/mason.nvim",
+		},
+
+		opts = {
+			ensure_installed = {
+				"clang-format",
+				"stylua",
+				"ruff",
+			},
+		},
+	},
 }

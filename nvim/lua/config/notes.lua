@@ -1,93 +1,204 @@
 local M = {}
 
-local vault = vim.fn.expand("~/Dev/Notes")
+local notes_root = vim.fn.expand("~/Dev/Notes")
+local templates_dir = notes_root .. "/Templates"
 
-local function sanitize_filename(value)
-	return value:gsub('[<>:"/\\|?*]', ""):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
-end
-
-local function ensure_directory(path)
-	if vim.fn.isdirectory(path) == 0 then
-		vim.fn.mkdir(path, "p")
-	end
-end
-
-local function create_note(folder, template, title)
-	title = sanitize_filename(title)
-
-	if title == "" then
-		vim.notify("Note title cannot be empty", vim.log.levels.WARN)
-		return
-	end
-
-	local directory = vault .. "/" .. folder
-	ensure_directory(directory)
-
-	local filename = os.date("%Y-%m-%d") .. " " .. title .. ".md"
-	local path = directory .. "/" .. filename
-
-	if vim.fn.filereadable(path) == 1 then
-		vim.cmd.edit(vim.fn.fnameescape(path))
-		return
-	end
-
+local function open_file(path)
+	vim.fn.mkdir(vim.fn.fnamemodify(path, ":h"), "p")
 	vim.cmd.edit(vim.fn.fnameescape(path))
-
-	-- Load Obsidian before applying its template.
-	vim.cmd("Lazy load obsidian.nvim")
-	vim.cmd("ObsidianTemplate " .. vim.fn.fnameescape(template))
 end
 
-local function prompt_for_note(folder, template, prompt)
-	vim.ui.input({
-		prompt = prompt,
-	}, function(title)
-		if not title then
-			return
+local function clean_filename(name)
+	name = vim.trim(name)
+	name = name:gsub('[<>:"/\\|?*]', "")
+	name = name:gsub("%s+", "_")
+
+	return name
+end
+
+local function display_title(filename)
+	return filename:gsub("_", " ")
+end
+
+local function apply_template(template_name, variables)
+	local template_path = templates_dir .. "/" .. template_name
+
+	if vim.fn.filereadable(template_path) ~= 1 then
+		vim.notify("Template not found: " .. template_path, vim.log.levels.ERROR)
+		return
+	end
+
+	local lines = vim.fn.readfile(template_path)
+
+	for index, line in ipairs(lines) do
+		for key, value in pairs(variables or {}) do
+			line = line:gsub("{{" .. key .. "}}", value)
 		end
 
-		create_note(folder, template, title)
-	end)
+		lines[index] = line
+	end
+
+	vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
+	vim.cmd("normal! gg")
 end
 
+local function open_with_template(path, template_name, variables)
+	local exists = vim.fn.filereadable(path) == 1
+
+	open_file(path)
+
+	if not exists then
+		apply_template(template_name, variables)
+	end
+end
+
+-- Personal daily note
 function M.daily()
-	vim.cmd("ObsidianToday")
+	local date = os.date("%Y-%m-%d")
+	local path = notes_root .. "/Daily/" .. date .. ".md"
+
+	open_with_template(path, "daily.md", {
+		date = date,
+		title = date,
+	})
 end
 
+-- Work daily note
+function M.work_daily()
+	local date = os.date("%Y-%m-%d")
+	local path = notes_root .. "/Work/Daily/" .. date .. ".md"
+
+	open_with_template(path, "work_daily.md", {
+		date = date,
+		title = date,
+	})
+end
+
+-- Work meeting note
 function M.meeting()
-	prompt_for_note("Meetings", "meeting.md", "Meeting title: ")
+	local input = vim.fn.input("Meeting name: ")
+
+	if vim.trim(input) == "" then
+		return
+	end
+
+	local filename = clean_filename(input)
+	local title = display_title(filename)
+	local date = os.date("%Y-%m-%d")
+
+	local path = string.format("%s/Work/Meetings/%s_%s.md", notes_root, date, filename)
+
+	open_with_template(path, "meeting.md", {
+		date = date,
+		title = title,
+	})
 end
 
-function M.inbox()
-	prompt_for_note("Inbox", "note.md", "Inbox note title: ")
-end
-
-function M.japanese()
-	prompt_for_note("Projects/Japanese", "note.md", "Japanese note title: ")
-end
-
-function M.petanque()
-	prompt_for_note("Projects/Petanque", "note.md", "Pétanque note title: ")
-end
-
-function M.work()
-	prompt_for_note("Projects/Work", "note.md", "Work note title: ")
-end
-
+-- Work knowledge note
 function M.knowledge()
-	prompt_for_note("Knowledge", "note.md", "Knowledge note title: ")
+	local input = vim.fn.input("Knowledge note: ")
+
+	if vim.trim(input) == "" then
+		return
+	end
+
+	local filename = clean_filename(input)
+	local title = display_title(filename)
+	local date = os.date("%Y-%m-%d")
+
+	local path = string.format("%s/Work/Knowledge/%s.md", notes_root, filename)
+
+	open_with_template(path, "knowledge.md", {
+		date = date,
+		title = title,
+	})
 end
 
-function M.find()
-	vim.cmd("ObsidianQuickSwitch")
+-- Simple note
+function M.note()
+	local input = vim.fn.input("Note name: ")
+
+	if vim.trim(input) == "" then
+		return
+	end
+
+	local filename = clean_filename(input)
+	local title = display_title(filename)
+	local date = os.date("%Y-%m-%d")
+
+	local path = string.format("%s/%s.md", notes_root, filename)
+
+	open_with_template(path, "note.md", {
+		date = date,
+		title = title,
+	})
 end
 
-function M.search()
-	vim.cmd("ObsidianSearch")
-end
-
+-- Master task list
 function M.tasks()
-	vim.cmd.edit(vim.fn.expand("~/Dev/Notes/Tasks.md"))
+	local path = notes_root .. "/Tasks.md"
+
+	if vim.fn.filereadable(path) ~= 1 then
+		vim.fn.mkdir(notes_root, "p")
+		vim.fn.writefile({
+			"# Today",
+			"",
+			"- [ ] ",
+			"",
+			"---",
+			"",
+			"# Work",
+			"",
+			"- [ ] ",
+			"",
+			"---",
+			"",
+			"# Personal",
+			"",
+			"- [ ] ",
+			"",
+			"---",
+			"",
+			"# Later",
+			"",
+			"- [ ] ",
+		}, path)
+	end
+
+	open_file(path)
+end
+
+-- Find any note by filename
+function M.find()
+	require("telescope.builtin").find_files({
+		cwd = notes_root,
+		prompt_title = "Find Notes",
+		hidden = false,
+	})
+end
+
+-- Search inside all notes
+function M.search()
+	require("telescope.builtin").live_grep({
+		cwd = notes_root,
+		prompt_title = "Search Notes",
+	})
+end
+
+-- Find work knowledge notes
+function M.find_knowledge()
+	require("telescope.builtin").find_files({
+		cwd = notes_root .. "/Work/Knowledge",
+		prompt_title = "Work Knowledge",
+	})
+end
+
+-- Find work meeting notes
+function M.find_meetings()
+	require("telescope.builtin").find_files({
+		cwd = notes_root .. "/Work/Meetings",
+		prompt_title = "Work Meetings",
+	})
 end
 
 return M

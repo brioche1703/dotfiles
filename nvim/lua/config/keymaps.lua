@@ -93,61 +93,19 @@ end, {
 	desc = "Next diagnostic",
 })
 
-vim.keymap.set("n", "<leader>nd", "<cmd>ObsidianToday<CR>", {
-	desc = "Today's note",
-})
-
-vim.keymap.set("n", "<leader>nn", "<cmd>ObsidianQuickSwitch<CR>", {
-	desc = "Find note",
-})
-
-vim.keymap.set("n", "<leader>nt", "<cmd>ObsidianNew<CR>", {
-	desc = "New note",
-})
-
-vim.keymap.set("n", "<leader>ns", "<cmd>ObsidianSearch<CR>", {
-	desc = "Search notes",
-})
-
-vim.keymap.set("n", "<leader>ni", function()
-	vim.cmd("cd ~/Dev/Notes/Inbox")
-	vim.cmd("Neotree")
-end, {
-	desc = "Inbox",
-})
-
+-- NOTES
 local notes = require("config.notes")
 
 vim.keymap.set("n", "<leader>nd", notes.daily, {
-	desc = "Today's daily note",
+	desc = "Daily note",
 })
 
-vim.keymap.set("n", "<leader>nm", notes.meeting, {
-	desc = "New meeting note",
-})
-
-vim.keymap.set("n", "<leader>ni", notes.inbox, {
-	desc = "New inbox note",
-})
-
-vim.keymap.set("n", "<leader>nj", notes.japanese, {
-	desc = "New Japanese note",
-})
-
-vim.keymap.set("n", "<leader>np", notes.petanque, {
-	desc = "New Pétanque note",
-})
-
-vim.keymap.set("n", "<leader>nw", notes.work, {
-	desc = "New work note",
-})
-
-vim.keymap.set("n", "<leader>nk", notes.knowledge, {
-	desc = "New knowledge note",
+vim.keymap.set("n", "<leader>nn", notes.note, {
+	desc = "New simple note",
 })
 
 vim.keymap.set("n", "<leader>nf", notes.find, {
-	desc = "Find note",
+	desc = "Find notes",
 })
 
 vim.keymap.set("n", "<leader>ns", notes.search, {
@@ -155,5 +113,41 @@ vim.keymap.set("n", "<leader>ns", notes.search, {
 })
 
 vim.keymap.set("n", "<leader>nt", notes.tasks, {
-	desc = "Open Tasks",
+	desc = "Tasks",
 })
+
+vim.keymap.set("n", "<leader>wd", notes.work_daily, {
+	desc = "Work daily note",
+})
+
+vim.keymap.set("n", "<leader>wm", notes.meeting, {
+	desc = "New work meeting",
+})
+
+vim.keymap.set("n", "<leader>wf", notes.find_meetings, {
+	desc = "Find work meetings",
+})
+
+vim.keymap.set("n", "<leader>wk", notes.knowledge, {
+	desc = "New work knowledge note",
+})
+
+vim.keymap.set("n", "<leader>wK", notes.find_knowledge, {
+	desc = "Find work knowledge",
+})
+-- ------------------------------------------------
+
+-- DASHBOARD
+vim.keymap.set("n", "<leader>h", function()
+	Snacks.dashboard()
+end, {
+	desc = "Open dashboard",
+})
+-- ------------------------------------------------
+
+-- IMAGE SUPPORT
+
+vim.keymap.set("n", "<leader>ih", function()
+	Snacks.image.hover()
+end, { desc = "Preview image" })
+-- ------------------------------------------------

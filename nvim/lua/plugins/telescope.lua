@@ -1,33 +1,34 @@
 return {
-    {
-        "nvim-telescope/telescope.nvim",
-        branch = "0.1.x",
+	{
+		"nvim-telescope/telescope.nvim",
+		opts = {
+			defaults = {
+				prompt_prefix = "󰍉  ",
+				selection_caret = " ",
+				entry_prefix = "  ",
 
-        dependencies = {
-            "nvim-lua/plenary.nvim",
-        },
+				layout_strategy = "horizontal",
 
-        config = function()
-            local telescope = require("telescope")
-            local builtin = require("telescope.builtin")
+				layout_config = {
+					prompt_position = "top",
+					preview_width = 0.58,
+				},
 
-            telescope.setup({})
+				sorting_strategy = "ascending",
 
-            vim.keymap.set("n", "<leader>ff", builtin.find_files, {
-                desc = "Find files",
-            })
+				winblend = 10,
 
-            vim.keymap.set("n", "<leader>fg", builtin.live_grep, {
-                desc = "Find text",
-            })
-
-            vim.keymap.set("n", "<leader>fb", builtin.buffers, {
-                desc = "Find buffers",
-            })
-
-            vim.keymap.set("n", "<leader>fh", builtin.help_tags, {
-                desc = "Find help",
-            })
-        end,
-    },
+				borderchars = {
+					"─",
+					"│",
+					"─",
+					"│",
+					"╭",
+					"╮",
+					"╯",
+					"╰",
+				},
+			},
+		},
+	},
 }

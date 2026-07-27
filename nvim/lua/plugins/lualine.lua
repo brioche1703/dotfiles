@@ -1,13 +1,34 @@
 return {
-    {
-        "nvim-lualine/lualine.nvim",
+	{
+		"nvim-lualine/lualine.nvim",
 
-        dependencies = {
-            "nvim-tree/nvim-web-devicons",
-        },
+		opts = function(_, opts)
+			opts.options = opts.options or {}
+			opts.sections = opts.sections or {}
 
-        config = function()
-            require("lualine").setup()
-        end,
-    },
+			opts.options.component_separators = {
+				left = "│",
+				right = "│",
+			}
+
+			opts.options.section_separators = {
+				left = "",
+				right = "",
+			}
+
+			opts.sections.lualine_c = {
+				{
+					"filename",
+					path = 1,
+					symbols = {
+						modified = " ●",
+						readonly = " ",
+						unnamed = "[No Name]",
+					},
+				},
+			}
+
+			return opts
+		end,
+	},
 }

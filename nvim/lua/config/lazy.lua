@@ -22,7 +22,19 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
-require("lazy").setup("plugins", {
+require("lazy").setup({
+	spec = {
+		-- LazyVim must be loaded first
+		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },
+
+		-- LazyVim extras go here, if you use any
+		{ import = "lazyvim.plugins.extras.lang.python" },
+		{ import = "lazyvim.plugins.extras.lang.clangd" },
+
+		-- Your own plugin files must be loaded last
+		{ import = "plugins" },
+	},
+
 	checker = {
 		enabled = true,
 		notify = false,
@@ -30,5 +42,16 @@ require("lazy").setup("plugins", {
 
 	change_detection = {
 		notify = false,
+	},
+
+	pkg = {
+		sources = {
+			"lazy",
+			"packspec",
+		},
+	},
+
+	rocks = {
+		enabled = false,
 	},
 })

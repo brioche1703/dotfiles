@@ -1,17 +1,22 @@
-Invoke-Expression (&starship init powershell)
-Set-PSReadLineOption -EditMode Vi
+Invoke-Expression (& starship init powershell)
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
 
-# Better history search
+Set-PSReadLineOption -EditMode Vi
+Set-PSReadLineOption -ViModeIndicator Cursor
+
 Set-PSReadLineOption -PredictionSource History
 Set-PSReadLineOption -PredictionViewStyle ListView
-
-# Case-insensitive completion
 Set-PSReadLineOption -HistorySearchCursorMovesToEnd
 
-# Nice aliases
+Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
+Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+
 Set-Alias grep rg
 Set-Alias cat bat
+
+Set-PSReadLineOption -BellStyle None
+
+function ll { Get-ChildItem -Force }
 
 function c { Clear-Host }
 function .. { Set-Location .. }
