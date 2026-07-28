@@ -4,8 +4,13 @@ Invoke-Expression (& { (zoxide init powershell | Out-String) })
 Set-PSReadLineOption -EditMode Vi
 Set-PSReadLineOption -ViModeIndicator Cursor
 
-Set-PSReadLineOption -PredictionSource History
-Set-PSReadLineOption -PredictionViewStyle ListView
+try {
+    Set-PSReadLineOption -PredictionSource History
+    Set-PSReadLineOption -PredictionViewStyle ListView
+}
+catch {
+    # Some redirected or non-interactive hosts do not support prediction rendering.
+}
 Set-PSReadLineOption -HistorySearchCursorMovesToEnd
 
 Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward

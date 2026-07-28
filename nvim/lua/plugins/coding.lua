@@ -134,8 +134,8 @@ return {
 		branch = "main",
 		build = ":TSUpdate",
 		lazy = false,
-		config = function()
-			local languages = {
+		opts = {
+			ensure_installed = {
 				"bash",
 				"c",
 				"cmake",
@@ -148,10 +148,9 @@ return {
 				"vim",
 				"vimdoc",
 				"yaml",
-			}
-
-			require("nvim-treesitter").install(languages)
-
+			},
+		},
+		config = function()
 			vim.api.nvim_create_autocmd("FileType", {
 				callback = function()
 					pcall(vim.treesitter.start)

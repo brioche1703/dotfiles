@@ -22,18 +22,23 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
+local lazyvim_config_path = vim.fn.stdpath("config") .. "/lazyvim.json"
+local lazyvim_config = vim.json.decode(table.concat(vim.fn.readfile(lazyvim_config_path), "\n"))
+
+local spec = {
+	-- LazyVim must be loaded first
+	{ "LazyVim/LazyVim", import = "lazyvim.plugins" },
+}
+
+for _, extra in ipairs(lazyvim_config.extras or {}) do
+	table.insert(spec, { import = extra })
+end
+
+-- Your own plugin files must be loaded last
+table.insert(spec, { import = "plugins" })
+
 require("lazy").setup({
-	spec = {
-		-- LazyVim must be loaded first
-		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },
-
-		-- LazyVim extras go here, if you use any
-		{ import = "lazyvim.plugins.extras.lang.python" },
-		{ import = "lazyvim.plugins.extras.lang.clangd" },
-
-		-- Your own plugin files must be loaded last
-		{ import = "plugins" },
-	},
+	spec = spec,
 
 	checker = {
 		enabled = true,

@@ -48,7 +48,23 @@ if (Test-Path `$dotfilesProfile) {
 }
 "@
 
-Set-Content -Path $profileDestination -Value $loader
+if (Test-Path $profileDestination) {
+    $currentProfile = Get-Content -Path $profileDestination -Raw
 
-Write-Host "Configured PowerShell profile."
+    if ($currentProfile.Trim() -eq $loader.Trim()) {
+        Write-Host "PowerShell profile loader already configured."
+    }
+    else {
+        $profileBackup = "$profileDestination.backup-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+        Write-Host "Backing up existing PowerShell profile to $profileBackup"
+        Copy-Item -Path $profileDestination -Destination $profileBackup
+        Set-Content -Path $profileDestination -Value $loader
+        Write-Host "Configured PowerShell profile."
+    }
+}
+else {
+    Set-Content -Path $profileDestination -Value $loader
+    Write-Host "Configured PowerShell profile."
+}
+
 Write-Host "Dotfiles installation complete."

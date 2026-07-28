@@ -1,30 +1,40 @@
 return {
 	{
 		"olimorris/codecompanion.nvim",
-		version = "^19.0.0",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
-			"nvim-treesitter/nvim-treesitter",
 		},
+
 		opts = {
 			interactions = {
-				cli = {
-					agent = "codex",
-					agents = {
-						codex = {
-							cmd = "codex",
-							args = {},
-							description = "OpenAI Codex CLI",
-						},
-					},
+				chat = {
+					adapter = "codex",
+				},
+			},
+
+			adapters = {
+				acp = {
+					codex = function()
+						return require("codecompanion.adapters").extend("codex", {
+							defaults = {
+								auth_method = "chatgpt",
+							},
+						})
+					end,
 				},
 			},
 		},
+
 		keys = {
 			{
+				"<leader>ac",
+				"<cmd>CodeCompanionChat Toggle<cr>",
+				desc = "AI Chat",
+			},
+			{
 				"<leader>aa",
-				"<cmd>CodeCompanionCLI<cr>",
-				desc = "Open Codex",
+				"<cmd>CodeCompanionActions<cr>",
+				desc = "AI Actions",
 			},
 		},
 	},

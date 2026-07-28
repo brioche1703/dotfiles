@@ -1,6 +1,12 @@
 local M = {}
 
-local notes_root = vim.fn.expand("~/Dev/Notes")
+local configured_notes_root = vim.env.NOTES_DIR
+
+if configured_notes_root == nil or configured_notes_root == "" then
+	configured_notes_root = "~/Dev/Notes"
+end
+
+local notes_root = vim.fn.expand(configured_notes_root):gsub("[/\\]$", "")
 local templates_dir = notes_root .. "/Templates"
 
 local function open_file(path)

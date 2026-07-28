@@ -7,11 +7,28 @@ Development environment for Windows 11.
 - Neovim
 - PowerShell 7
 - Windows Terminal
+- WezTerm
 - Git
 - Starship
+- zoxide
+- ripgrep
+- bat
 - Mason
 - LSP
 - Treesitter
+
+## Prerequisites
+
+Install these before running the setup script:
+
+- PowerShell 7
+- Git
+- Neovim
+- Starship
+- zoxide
+- ripgrep
+- bat
+- JetBrainsMono Nerd Font
 
 ## Installation
 
@@ -19,4 +36,24 @@ Run
 
 ```powershell
 .\install.ps1
+```
+
+The installer links the Neovim config into `%LOCALAPPDATA%\nvim` and writes a small PowerShell profile loader that sources `powershell\profile.ps1`.
+
+If an existing Neovim config or PowerShell profile is present, the installer creates a timestamped backup before replacing it.
+
+## Notes
+
+The Neovim notes workflow defaults to `~/Dev/Notes`.
+
+Set `NOTES_DIR` to use a different notes directory:
+
+```powershell
+$env:NOTES_DIR = "D:\Notes"
+```
+
+For a persistent user environment variable:
+
+```powershell
+[Environment]::SetEnvironmentVariable("NOTES_DIR", "D:\Notes", "User")
 ```
