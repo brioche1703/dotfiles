@@ -8,7 +8,7 @@ return {
 		opts = {
 			keymap = {
 				preset = "default",
-				["<CR>"] = {
+				["<Tab>"] = {
 					"select_and_accept",
 					"fallback",
 				},
@@ -41,6 +41,9 @@ return {
 		},
 		config = function()
 			require("luasnip.loaders.from_vscode").lazy_load()
+			require("luasnip.loaders.from_vscode").lazy_load({
+				paths = { vim.fn.stdpath("config") .. "/snippets" },
+			})
 		end,
 	},
 

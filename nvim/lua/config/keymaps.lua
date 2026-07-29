@@ -96,8 +96,16 @@ end, {
 -- NOTES
 local notes = require("config.notes")
 
+vim.keymap.set("n", "<leader>n", notes.home, {
+	desc = "Notes",
+})
+
 vim.keymap.set("n", "<leader>nd", notes.daily, {
 	desc = "Daily note",
+})
+
+vim.keymap.set("n", "<leader>ny", notes.previous_daily, {
+	desc = "Previous daily note",
 })
 
 vim.keymap.set("n", "<leader>nn", notes.note, {
@@ -110,6 +118,26 @@ vim.keymap.set("n", "<leader>nf", notes.find, {
 
 vim.keymap.set("n", "<leader>ns", notes.search, {
 	desc = "Search notes",
+})
+
+vim.keymap.set("n", "<leader>nr", notes.recent, {
+	desc = "Recent notes",
+})
+
+vim.keymap.set("n", "<leader>nh", notes.search_headings, {
+	desc = "Search note headings",
+})
+
+vim.keymap.set("n", "<leader>nT", notes.search_tasks, {
+	desc = "Search note tasks",
+})
+
+vim.keymap.set("n", "<leader>ni", notes.search_images, {
+	desc = "Search note images",
+})
+
+vim.keymap.set("n", "<leader>ne", notes.explorer, {
+	desc = "Notes explorer",
 })
 
 vim.keymap.set("n", "<leader>nt", notes.tasks, {
@@ -126,6 +154,10 @@ vim.keymap.set("n", "<leader>wm", notes.meeting, {
 
 vim.keymap.set("n", "<leader>wf", notes.find_meetings, {
 	desc = "Find work meetings",
+})
+
+vim.keymap.set("n", "<leader>ws", notes.search_work, {
+	desc = "Search work notes",
 })
 
 vim.keymap.set("n", "<leader>wk", notes.knowledge, {

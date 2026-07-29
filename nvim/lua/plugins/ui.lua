@@ -74,6 +74,14 @@ return {
 							end,
 						},
 						{
+							icon = "󱞁 ",
+							key = "n",
+							desc = "Notes",
+							action = function()
+								require("config.notes").home()
+							end,
+						},
+						{
 							icon = "󰄬 ",
 							key = "t",
 							desc = "Tasks",
@@ -83,7 +91,7 @@ return {
 						},
 						{
 							icon = "󰈞 ",
-							key = "n",
+							key = "N",
 							desc = "Find notes",
 							action = function()
 								require("config.notes").find()
@@ -153,15 +161,60 @@ return {
 			},
 			image = {
 				enabled = true,
-				force = true,
+				force = false,
+				resolve = function(file, src)
+					if src:match("^%a:[/\\]") or src:match("^/") or src:match("^https?://") or src:match("^data:") then
+						return src
+					end
+
+					local dir = vim.fs.dirname(file)
+					local candidates = {
+						dir .. "/" .. src,
+						dir .. "/attachments/" .. src,
+						vim.fn.expand("~/Dev/Notes/attachments/") .. src,
+					}
+
+					for _, candidate in ipairs(candidates) do
+						if vim.fn.filereadable(candidate) == 1 then
+							return candidate
+						end
+					end
+				end,
 				doc = {
 					enabled = true,
 					inline = false,
 					float = true,
 				},
+				convert = {
+					notify = true,
+				},
+			},
+			zen = {
+				toggles = {
+					dim = true,
+					git_signs = false,
+					diagnostics = false,
+				},
+				win = {
+					width = 100,
+				},
 			},
 		},
 		keys = {
+			{
+				"<leader>z",
+				function()
+					Snacks.zen()
+				end,
+				desc = "Toggle Zen Mode",
+			},
+			{
+				"<leader>Z",
+				function()
+					Snacks.zen.zoom()
+				end,
+				desc = "Toggle Zoom",
+			},
 			{
 				"<leader>ih",
 				function()
@@ -246,6 +299,47 @@ return {
 					default = "",
 					rendered = "nc",
 				},
+			},
+			heading = {
+				icons = {
+					"󰎤 ",
+					"󰎧 ",
+					"󰎪 ",
+					"󰎭 ",
+					"󰎱 ",
+					"󰎳 ",
+				},
+				sign = false,
+				width = "block",
+				left_pad = 0,
+				right_pad = 1,
+			},
+			bullet = {
+				icons = {
+					"•",
+					"◦",
+					"▪",
+				},
+			},
+			checkbox = {
+				enabled = true,
+				unchecked = {
+					icon = "󰄱 ",
+					highlight = "RenderMarkdownUnchecked",
+				},
+				checked = {
+					icon = "󰱒 ",
+					highlight = "RenderMarkdownChecked",
+				},
+			},
+			code = {
+				sign = false,
+				width = "block",
+				right_pad = 1,
+				border = "thin",
+			},
+			quote = {
+				icon = "▌",
 			},
 		},
 	},

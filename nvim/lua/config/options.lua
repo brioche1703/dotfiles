@@ -1,5 +1,12 @@
 local opt = vim.opt
 
+if vim.fn.has("win32") == 1 and vim.env.WEZTERM_PANE then
+	-- Snacks can miss WezTerm's terminal response on Windows, so keep the
+	-- terminal backend explicit without forcing the SSH/remote transfer path.
+	vim.env.SNACKS_WEZTERM = "true"
+	vim.env.SNACKS_SSH = nil
+end
+
 -- Line numbers
 opt.number = true
 opt.relativenumber = true
@@ -69,6 +76,14 @@ vim.api.nvim_create_autocmd("FileType", {
 	callback = function()
 		vim.opt_local.conceallevel = 2
 		vim.opt_local.concealcursor = "nc"
+		vim.opt_local.wrap = true
+		vim.opt_local.linebreak = true
+		vim.opt_local.breakindent = true
+		vim.opt_local.spell = true
+		vim.opt_local.colorcolumn = ""
+		vim.opt_local.number = true
+		vim.opt_local.relativenumber = false
+		vim.opt_local.cursorline = false
 	end,
 })
 

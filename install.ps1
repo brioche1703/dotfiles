@@ -3,9 +3,12 @@ $ErrorActionPreference = "Stop"
 $dotfilesRoot = $PSScriptRoot
 $nvimSource = Join-Path $dotfilesRoot "nvim"
 $profileSource = Join-Path $dotfilesRoot "powershell\profile.ps1"
+$weztermSource = Join-Path $dotfilesRoot "wezterm"
 
 $nvimDestination = Join-Path $env:LOCALAPPDATA "nvim"
 $profileDestination = $PROFILE
+$weztermConfigRoot = Join-Path $HOME ".config"
+$weztermDestination = Join-Path $weztermConfigRoot "wezterm"
 
 Write-Host "Installing dotfiles from $dotfilesRoot"
 
@@ -31,6 +34,34 @@ if (-not (Test-Path $nvimDestination)) {
         -Target $nvimSource | Out-Null
 
     Write-Host "Created Neovim junction."
+}
+
+# WezTerm configuration
+if (-not (Test-Path $weztermConfigRoot)) {
+    New-Item -ItemType Directory -Path $weztermConfigRoot -Force | Out-Null
+}
+
+if (Test-Path $weztermDestination) {
+    $item = Get-Item $weztermDestination
+
+    if ($item.LinkType -eq "Junction" -and
+        $item.Target -contains $weztermSource) {
+        Write-Host "WezTerm junction already exists."
+    }
+    else {
+        $backup = "$weztermDestination.backup-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+        Write-Host "Backing up existing WezTerm config to $backup"
+        Move-Item $weztermDestination $backup
+    }
+}
+
+if (-not (Test-Path $weztermDestination)) {
+    New-Item `
+        -ItemType Junction `
+        -Path $weztermDestination `
+        -Target $weztermSource | Out-Null
+
+    Write-Host "Created WezTerm junction."
 }
 
 # PowerShell profile loader
