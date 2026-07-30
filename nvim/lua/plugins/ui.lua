@@ -20,7 +20,7 @@ return {
 	{
 		"LazyVim/LazyVim",
 		opts = {
-			colorscheme = "tokyonight",
+			colorscheme = "tokyonight-moon",
 		},
 	},
 
@@ -79,6 +79,14 @@ return {
 							desc = "Notes",
 							action = function()
 								require("config.notes").home()
+							end,
+						},
+						{
+							icon = "󰧮 ",
+							key = "m",
+							desc = "New meeting",
+							action = function()
+								require("config.notes").meeting()
 							end,
 						},
 						{
@@ -222,6 +230,13 @@ return {
 				end,
 				desc = "Hover image",
 			},
+			{
+				"<leader>D",
+				function()
+					Snacks.dashboard.open()
+				end,
+				desc = "Dashboard",
+			},
 		},
 	},
 
@@ -302,12 +317,12 @@ return {
 			},
 			heading = {
 				icons = {
-					"󰎤 ",
-					"󰎧 ",
-					"󰎪 ",
-					"󰎭 ",
-					"󰎱 ",
-					"󰎳 ",
+					"󰲡 ",
+					"󰲣 ",
+					"󰲥 ",
+					"󰲧 ",
+					"󰲩 ",
+					"󰲫 ",
 				},
 				sign = false,
 				width = "block",

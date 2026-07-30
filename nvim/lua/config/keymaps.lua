@@ -65,6 +65,10 @@ vim.keymap.set("n", "gi", vim.lsp.buf.implementation, {
 	desc = "Go to implementation",
 })
 
+vim.keymap.set("n", "gh", "<cmd>ClangdTypeHierarchy<CR>", {
+	desc = "Show C++ type hierarchy",
+})
+
 vim.keymap.set("n", "K", vim.lsp.buf.hover, {
 	desc = "Hover documentation",
 })
@@ -93,6 +97,24 @@ end, {
 	desc = "Next diagnostic",
 })
 
+vim.api.nvim_create_user_command("LspRestart", function(opts)
+	local name = opts.args ~= "" and opts.args or nil
+	for _, client in ipairs(vim.lsp.get_clients({ name = name })) do
+		client:stop(true)
+	end
+	vim.defer_fn(function()
+		vim.cmd("edit")
+	end, 100)
+end, {
+	nargs = "?",
+	complete = function()
+		return vim.tbl_map(function(client)
+			return client.name
+		end, vim.lsp.get_clients())
+	end,
+	desc = "Restart active LSP clients",
+})
+
 -- NOTES
 local notes = require("config.notes")
 
@@ -110,6 +132,10 @@ vim.keymap.set("n", "<leader>ny", notes.previous_daily, {
 
 vim.keymap.set("n", "<leader>nn", notes.note, {
 	desc = "New simple note",
+})
+
+vim.keymap.set("n", "<leader>nm", notes.meeting, {
+	desc = "New work meeting",
 })
 
 vim.keymap.set("n", "<leader>nf", notes.find, {
