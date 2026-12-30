@@ -89,6 +89,33 @@ local function source_or_implementation()
 end
 
 local map = vim.keymap.set
+
+local dap = require("dap")
+local dapui = require("dapui")
+
+map("n", "<F5>", dap.continue, { desc = "Start or continue debugging" })
+map("n", "<F9>", dap.toggle_breakpoint, { desc = "Toggle breakpoint" })
+map("n", "<F6>", dap.step_over, { desc = "Step over" })
+map("n", "<F7>", dap.step_into, { desc = "Step into" })
+map("n", "<S-F7>", dap.step_out, { desc = "Step out" })
+map("n", "<S-F5>", dap.terminate, { desc = "Stop debugging" })
+-- Some terminals report Shift+F5 and Shift+F7 as higher function keys.
+map("n", "<F17>", dap.terminate, { desc = "Stop debugging" })
+map("n", "<F19>", dap.step_out, { desc = "Step out" })
+map("n", "<leader>db", dap.toggle_breakpoint, { desc = "Toggle breakpoint" })
+map("n", "<leader>dB", function()
+	vim.ui.input({ prompt = "Breakpoint condition: " }, function(condition)
+		if condition and condition ~= "" then
+			dap.set_breakpoint(condition)
+		end
+	end)
+end, { desc = "Set conditional breakpoint" })
+map("n", "<leader>du", dapui.toggle, { desc = "Toggle debug UI" })
+map({ "n", "x" }, "<leader>de", dapui.eval, { desc = "Evaluate expression" })
+map("n", "<leader>dr", dap.repl.toggle, { desc = "Toggle debug REPL" })
+map("n", "<leader>dl", dap.run_last, { desc = "Run last debug configuration" })
+map("n", "<leader>dp", dap.pause, { desc = "Pause execution" })
+map("n", "<leader>dx", dap.clear_breakpoints, { desc = "Clear all breakpoints" })
 map("n", "gI", source_or_implementation, { desc = "Go to source definition or implementation" })
 map("n", "K", vim.lsp.buf.hover, { desc = "Show hover documentation" })
 map("n", "gK", vim.lsp.buf.signature_help, { desc = "Show signature help" })

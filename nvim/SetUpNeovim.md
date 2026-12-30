@@ -508,12 +508,13 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>ra` | Compile and run with arguments   |       |
 | `<leader>rs` | Stop the running program         |       |
 
-### 9.7 Debugging  ·  ○ Planned
+### 9.7 Debugging · ✓ Done
 
 - nvim-dap with the system lldb-dap adapter.
 - nvim-dap-ui and nvim-nio for the debugging interface.
 - nvim-dap-virtual-text shows variable values alongside code.
 - Supports standalone files and CMake launch targets.
+  - Build first with `<leader>rb` for standalone files or `<leader>mb` for CMake. Press `<F5>` to launch the built executable.
 - Reads `.vscode/launch.json` for compatible debug configurations.
 - Debug UI opens automatically when debugging starts.
 - Debug UI closes when the session ends.
@@ -523,9 +524,9 @@ These are small helpers for passing context from Neovim to an agent.
 | ------------ | -------------------------------- | ---------------- |
 | `<F5>`       | Start or continue debugging      |                  |
 | `<F9>`       | Toggle breakpoint                |                  |
-| `<F10>`      | Step over                        |                  |
-| `<F11>`      | Step into                        |                  |
-| `<S-F11>`    | Step out                         |                  |
+| `<F6>`       | Step over                        |                  |
+| `<F7>`       | Step into                        |                  |
+| `<S-F7>`     | Step out                         |                  |
 | `<S-F5>`     | Stop debugging                   |                  |
 | `<leader>db` | Toggle breakpoint                |                  |
 | `<leader>dB` | Set conditional breakpoint       |                  |

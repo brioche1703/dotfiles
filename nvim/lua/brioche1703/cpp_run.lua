@@ -2,6 +2,10 @@ local M = {}
 local api = vim.api
 local building, job, terminal
 
+function M.executable(source)
+	return vim.fs.joinpath(vim.fn.stdpath("cache"), "cpp", vim.fn.sha256(source), "program.exe")
+end
+
 local function stop()
 	if job then
 		vim.fn.jobstop(job)
@@ -52,9 +56,9 @@ local function build(buf, args)
 		return vim.notify("File was not saved", vim.log.levels.ERROR)
 	end
 
-	local dir = vim.fs.joinpath(vim.fn.stdpath("cache"), "cpp", vim.fn.sha256(source))
+	local exe = M.executable(source)
+	local dir = vim.fs.dirname(exe)
 	vim.fn.mkdir(dir, "p")
-	local exe = vim.fs.joinpath(dir, "program.exe")
 	local cmd = {
 		"clang++",
 		"-std=c++20",

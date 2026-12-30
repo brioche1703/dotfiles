@@ -65,10 +65,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
 return {
 	filetypes = { "cpp", "cpp.doxygen" },
 	root_dir = function(bufnr, on_dir)
+		-- Debug symbols can point to source directories on the compiler's build machine.
+		local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+		if not dir or vim.fn.isdirectory(dir) == 0 then
+			return
+		end
 		local root = vim.fs.root(bufnr, { "compile_commands.json", "compile_flags.txt", ".clangd" })
-		on_dir(
-			root or vim.fs.root(bufnr, { "CMakeLists.txt", ".git" }) or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
-		)
+		on_dir(root or vim.fs.root(bufnr, { "CMakeLists.txt", ".git" }) or dir)
 	end,
 	cmd = function(dispatchers, config)
 		local cmd = {

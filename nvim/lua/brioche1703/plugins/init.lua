@@ -25,6 +25,10 @@ vim.pack.add({
 	"https://github.com/sektant1/clanger.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/Civitasv/cmake-tools.nvim",
+	"https://github.com/mfussenegger/nvim-dap",
+	"https://github.com/nvim-neotest/nvim-nio",
+	"https://github.com/rcarriga/nvim-dap-ui",
+	"https://github.com/theHamsta/nvim-dap-virtual-text",
 	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
 	"https://github.com/folke/todo-comments.nvim",
 	"https://github.com/brenoprata10/nvim-highlight-colors",
@@ -46,6 +50,7 @@ require("brioche1703.plugins.completion")
 require("brioche1703.plugins.lsp")
 require("brioche1703.plugins.formatting")
 require("brioche1703.plugins.cmake")
+require("brioche1703.plugins.debug")
 require("brioche1703.plugins.git")
 require("brioche1703.plugins.keymaps")
 

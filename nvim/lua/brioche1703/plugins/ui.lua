@@ -1,6 +1,9 @@
 local icons = require("mini.icons")
 icons.setup({
 	lsp = {
+		breakpoint = { glyph = "●", hl = "DiagnosticError" },
+		conditionalbreakpoint = { glyph = "◆", hl = "DiagnosticWarn" },
+		rejectedbreakpoint = { glyph = "○", hl = "DiagnosticHint" },
 		error = { glyph = "", hl = "DiagnosticError" },
 		warn = { glyph = "", hl = "DiagnosticWarn" },
 		info = { glyph = "", hl = "DiagnosticInfo" },
@@ -21,7 +24,7 @@ require("which-key").setup({
 	spec = {
 		{ "<leader>b", group = "Buffers" },
 		{ "<leader>c", group = "Code" },
-		{ "<leader>d", group = "Diff" },
+		{ "<leader>d", group = "Debug / Diff" },
 		{ "<leader>g", group = "Git" },
 		{ "<leader>u", group = "UI" },
 		{ "<leader>y", group = "Copy" },
@@ -105,7 +108,13 @@ require("incline").setup({
 })
 
 require("snacks").setup({
-	notifier = { enabled = true },
+	notifier = {
+		enabled = true,
+		filter = function(notif)
+			local debug_config = package.loaded["brioche1703.plugins.debug"]
+			return not debug_config or debug_config.show_notification(notif)
+		end,
+	},
 	picker = { enabled = true },
 	indent = { enabled = true },
 	statuscolumn = { enabled = true },
