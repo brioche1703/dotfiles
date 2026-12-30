@@ -487,6 +487,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>mv` | Select build configuration        | Debug / Release |
 | `<leader>mp` | Select CMake preset               |                 |
 | `<leader>ms` | Stop the running task             |                 |
+| `<leader>mq` | Close the build and run panes     |                 |
 
 ### 9.6 Standalone files  ·  ○ Planned
 
