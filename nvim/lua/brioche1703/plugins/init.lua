@@ -53,5 +53,6 @@ vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "cpp", "cpp.doxygen" },
 	callback = function(event)
 		require("brioche1703.cpp_generate").attach(event.buf)
+		require("brioche1703.cpp_run").attach(event.buf)
 	end,
 })

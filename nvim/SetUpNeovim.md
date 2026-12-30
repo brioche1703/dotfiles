@@ -489,7 +489,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>ms` | Stop the running task             |                 |
 | `<leader>mq` | Close the build and run panes     |                 |
 
-### 9.6 Standalone files  ·  ○ Planned
+### 9.6 Standalone files  ·  ✓ Done
 
 - Compile and run individual C++ files without requiring CMake.
   - Useful for exercises, experiments and small programs.
