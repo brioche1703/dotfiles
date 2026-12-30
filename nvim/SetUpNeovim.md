@@ -1,4 +1,4 @@
-## Workflow  ·  Reference
+## Workflow · Reference
 
 - Read the spec and implement only the step I name. Add nothing beyond it.
 - Check your work lightly:
@@ -6,15 +6,15 @@
   - New keymaps exist: `verbose map <key>`
 - Don't build test projects or drive the UI. I check the behavior myself after `ZR`.
 
-## 0. Prerequisites  ·  ◐ Partial
+## 0. Prerequisites · ◐ Partial
 
-### 0.1 Neovim  ·  ✓ Done
+### 0.1 Neovim · ✓ Done
 
 - Neovim 0.12 or newer
   - The config relies on build-ins that landed in 0.12:
     - `vim.pack`, `vim.lsp.enable`, and the ui2 message UI.
 
-### 0.2 CLI tools  ·  ✓ Done
+### 0.2 CLI tools · ✓ Done
 
 - `git`: `vim.pack` clones plugins with it.
 - `tree-sitter` CLI and a C compiler: `nvim-treesitter`'s main branch builds parsers locally.
@@ -23,19 +23,19 @@
 - `ripgrep` and `fd`: back the text search and the file finder.
   \-`lazygit` and `git-delta`: the git UI and its diff renderer.
 
-### 0.3 Font  ·  ✓ Done
+### 0.3 Font · ✓ Done
 
 - Windows Terminal uses FiraCode Nerd Font by default.
   - Icons appear in the tabline, statusline, completion menu and file explorer, so a plain font shows boxes.
 
-### 0.4 Git  ·  ✓ Done
+### 0.4 Git · ✓ Done
 
 - The config folder is a git repository
 - `.gitignore` lists `nvim-pack-lock.json`
 
-## 1. Foundation  ·  ✓ Done
+## 1. Foundation · ✓ Done
 
-### 1.1 Layout  ·  ✓ Done
+### 1.1 Layout · ✓ Done
 
 - `~/.config/nvim`: the config root folder
   - `init.lua`: enables `vim.loader` for faster startup, then requires these files directly, in order:
@@ -52,7 +52,7 @@
       - `keymaps.lua`: every keymap that uses a plugin, requires last so all plugins are set up first. Group files hold no keymaps.
     - Lua files are indented with tabs, formatted by stylua with its defaults.
 
-### 1.2 Leader and basics  ·  ✓ Done
+### 1.2 Leader and basics · ✓ Done
 
 - Esc is remapped to `kj` in insert mode, and `kj` in terminal mode.
 - Leader and local leader are **Space**.
@@ -62,7 +62,7 @@
   - `-` counts as part of a word, so `foo-bar` is one word.
     - Fits CSS classes and kebab-case names.
 
-### 1.3 Look of the buffer  ·  ✓ Done
+### 1.3 Look of the buffer · ✓ Done
 
 - **Hybrid** line numbers: `number` + `relativenumber` **on**, so the cursor line shows its real number.
 - `cusorline` **on**. No wrap, `scrolloff` **10**, `sidescrolloff` **8**.
@@ -76,7 +76,7 @@
   - `title` **on**, so on the terminal tab shows the file name.
   - Diagonal `/` fill in empty diff areas.
 
-### 1.4 Search, files, undo  ·  ✓ Done
+### 1.4 Search, files, undo · ✓ Done
 
 - `ignorecase` + `smartcase` **on**: case-insensitive until a capital letter is typed.
 - `path` adds `**`, so `:find` searches subfolders.
@@ -86,13 +86,13 @@
 - Snappier timing: `updatetime` **300**, `timeoutlen` **500**, `ttimeoutlen` **0**.
   - Faster CursorHold events, and key sequences resolve without lag.
 
-### 1.5 Slipts and folds  ·  ✓ Done
+### 1.5 Slipts and folds · ✓ Done
 
 - New splits open **below** and to the **right**.
 - Folds come from **Treesitter**, with `foldlevel` **99**.
   - Everything starts unfolded, and folds can still be closed by syntax.
 
-### 1.6 Messages  ·  ✓ Done
+### 1.6 Messages · ✓ Done
 
 - Neovim 0.12's experimental ui2 handles messages. Turn it on at the end of `config/options.lua`.
   - Short messages: corner popup up to **30%** of the screen tall, gone after **5 seconds**.
@@ -102,12 +102,12 @@
   - tiny-cmdline.nvim shows the `:` command line as a floating box centered left to right, **20%** from the top. It's set up in `plugins/ui.lua`.
     - With `cmdheight` 0 the command line needs somewhere to appear and near the top is where the eyes already are.
 
-### 1.7 Autocmds  ·  ✓ Done
+### 1.7 Autocmds · ✓ Done
 
 - Yanked text flashes briefly.
 - Only the active window shows the cursorline.
 
-### 1.8 Core keymaps  ·  ✓ Done
+### 1.8 Core keymaps · ✓ Done
 
 | KEYS                              | ACTION                                                              | NOTES                                               |
 | --------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------- |
@@ -123,23 +123,23 @@
 | `<C-o> / <C-i>`                   | Jump backward / forward in the jump list                            |                                                     |
 | `<leader>o / <leader>O`           | Open a line below or above without continuing a comment (o<Esc>^Da) |                                                     |
 
-### 1.9 Close  ·  ✓ Done
+### 1.9 Close · ✓ Done
 
 - `<leader>bd` closes every hidden buffer, except unsaved ones.
 
-## 2. Look & feel  ·  ✓ Done
+## 2. Look & feel · ✓ Done
 
-### 2.1 Colorscheme  ·  ✓ Done
+### 2.1 Colorscheme · ✓ Done
 
 - solarized-osaka, `vivid` style, **transparent** background.
   - The terminal's blur shows through, and the palette matches the Ghostty theme.
 
-### 2.2 Icons  ·  ✓ Done
+### 2.2 Icons · ✓ Done
 
 - mini.icons, also mocking nvim-web-devicons
   - One icon source for every plugin.
 
-### 2.3 Tabline  ·  ✓ Done
+### 2.3 Tabline · ✓ Done
 
 - Custom tabline in `utils/tabline.lua`, shown only when there are **2** or more tabs.
 - Each tab shows the active window's file name with its icon, padded with **3** spaces, between slanted separators. Both edges slant outward going down, so each tab is a trapezoid, wider at the bottom, like:
@@ -149,7 +149,7 @@
 - Names longer than _**20**_ characters are cut to _**17**_ oplus `...` Unsaved tabs show `[+]` before the icon.
 - Terminal show `[Terminal]` and empty buffers `[No Name], with no icon.
 
-### 2.4 Statusline  ·  ✓ Done
+### 2.4 Statusline · ✓ Done
 
 - lualine, one global bar, theme `auto`.
   - a: mode
@@ -162,13 +162,13 @@
 - Refreshes on cursor move and macro start/stop.
   - The recording indicator replaces the hidden command line.
 
-### 2.5 Window labels  ·  ✓ Done
+### 2.5 Window labels · ✓ Done
 
 - incline.nvim shows a filename tag with an icon in the top-right corner of each window, plus `[+]` when unsaved.
   - With a single global statusline, each split still needs to say which file it holds.
 - The tag hides when the cursor reaches its line.
 
-### 2.6 Snacks  ·  ✓ Done
+### 2.6 Snacks · ✓ Done
 
 - snacks.nvim provides notifier, indent guides, statuscolumn, and word highlighting.
   - I'll turn on more of it in later steps, like the picker and the lazygit integration.
@@ -176,16 +176,16 @@
 - Smooth scroll is **off**.
   - Scrolling should feel instant.
 
-### 2.7 Shortcut hints  ·  ✓ Done
+### 2.7 Shortcut hints · ✓ Done
 
 - Add `folke/which-key.nvim` to show available shortcuts after a short delay.
 - Press `Space` (leader) to see shortcut groups, then another key to narrow the list.
   - For example, `Space c` shows code actions and any C++ shortcuts active in the current buffer.
 - Use the existing keymap descriptions (`desc`) and preserve all current bindings.
 
-## 3 Navigation  ·  ✓ Done
+## 3 Navigation · ✓ Done
 
-### 3.1 Picker  ·  ✓ Done
+### 3.1 Picker · ✓ Done
 
 - snacks.nvim picker.
 
@@ -199,7 +199,7 @@
 | `;n` | Shows notification history         |                                                                    |
 | `;h` | Lists git hunks                    |                                                                    |
 
-### 3.2 File explorer  ·  ✓ Done
+### 3.2 File explorer · ✓ Done
 
 - oil.nvim replaces netrw and shows hidden files.
   - The directory is a buffer, so renaming, moving, and deleting files is plain text editing followed by `:w`.
@@ -213,9 +213,9 @@
 | `h`  | Goes to the parent directory                      |                                                       |
 | `q`  | Closes oil                                        |                                                       |
 
-## 4. Syntax  ·  ✓ Done
+## 4. Syntax · ✓ Done
 
-### 4.1 Treesitter  ·  ✓ Done
+### 4.1 Treesitter · ✓ Done
 
 -nvim-treesitter, main branch.
 
@@ -225,15 +225,15 @@
 - :`TSUpdate` runs on the PackChanged event.
   - Parsers stay in sync with the plugin version.
 
-### 4.2 Small highlights  ·  ✓ Done
+### 4.2 Small highlights · ✓ Done
 
 - todo-comments.nvim highlights TODO, FIXME, and the like, with defaults.
 - nvim-highlight-colors paints hex, rgb, hsl, ANSI, and CSS variable colors as backgrounds. Tailwind is off.
   - Neovim's LSP document colors are turned off, so colors aren't painted twice.
 
-## 5 Code smarts  ·  ✓ Done
+## 5 Code smarts · ✓ Done
 
-### 5.1 Language servers  ·  ✓ Done
+### 5.1 Language servers · ✓ Done
 
 - Mason + mason-tool-installer install on start, and never auto-update:
   - Servers: lua-language-server, vtsls, eslint-lsp, oxlint, tailwindcss-language-server, css-lsp, rust-analyzer, copilot-language-server
@@ -242,7 +242,7 @@
   - Servers are turned on with vim.lsp.enable: eslint, oxlint, lua_ls, cssls, vtsls, tailwindcss, rust_analyzer.
   - Every server gets file-rename support (didRename / willRename).
 
-### 5.2 Diagnostics look  ·  ✓ Done
+### 5.2 Diagnostics look · ✓ Done
 
 - Underlined, not updated while typing, sorted by severity.
 - Inline text: ● message, with the source only when there are several.
@@ -253,7 +253,7 @@
   - The line also has a "never read" hint, but the gutter shows the error icon, since they are sorted by severity.
   - oxlint flags the unused x too, so each message shows its source (ts, oxc).
 
-### 5.3 Per-server settings  ·  ✓ Done
+### 5.3 Per-server settings · ✓ Done
 
 - Per-server settings live in `after/lsp/<name>.lua`.
 - Neovim 0.12 merges these automatically, so there's no setup boilerplate.
@@ -266,7 +266,7 @@
 - cssls: ignores empty rules.
 - oxlint: starts with `oxlint --lsp`.
 
-### 5.4 Completion  ·  ✓ Done
+### 5.4 Completion · ✓ Done
 
 - blink.cmp, version `^1`, `enter` preset: Enter accepts.
   - Every language server from 5.1 also gets blink.cmp's completion capabilities.
@@ -276,11 +276,11 @@
     - Copilot already shows inline suggestions, and two ghost texts would clash.
   - In the command line, the menu opens by itself for `:` commands only, with nothing preselected.
 
-### 5.5 Pairs  ·  ✓ Done
+### 5.5 Pairs · ✓ Done
 
 - mini.pairs with defaults, in insert and command mode.
 
-### 5.6 Formatting  ·  ✓ Done
+### 5.6 Formatting · ✓ Done
 
 - conform.nvim formats on save with a 1000 ms timeout, falling back to the LSP.
 
@@ -297,7 +297,7 @@
 - `:ToggleFormatter` turns format-on-save off or back on for the current buffer, with a notification.
   - The command lives in `config/commands.lua`.
 
-### 5.7 LSP keymaps  ·  ✓ Done
+### 5.7 LSP keymaps · ✓ Done
 
 | KEYS                  | ACTION                                                                             | NOTES                                    |
 | --------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------- |
@@ -316,9 +316,9 @@
 | `<leader>f`           | Formats now                                                                        |                                          |
 | `<leader>cl`          | Shows LSP info                                                                     |                                          |
 
-## 6 Git  ·  ◐ Partial
+## 6 Git · ◐ Partial
 
-### 6.1 Signs and blame  ·  ✓ Done
+### 6.1 Signs and blame · ✓ Done
 
 - gitsigns.nvim with defaults.
 
@@ -330,7 +330,7 @@
 | `<leader>gs` | Stages the buffer, or unstages it if nothing is left to stage            |                                                                |
 | `<leader>gh` | Stages or unstages the hunk                                              |                                                                |
 
-### 6.2 Diff overlay  ·  ◐ Partial
+### 6.2 Diff overlay · ◐ Partial
 
 - mini.diff from my fork (brioche1703/mini.diff, branch feat/grouping).
   - The fork groups changes into whole hunks, the way git diff shows them.
@@ -340,7 +340,7 @@
 | `<leader>gd` | Toggles the overlay |
 | `]c / [c`    | Jump between hunks  |
 
-### 6.3 Diff view  ·  ✓ Done
+### 6.3 Diff view · ✓ Done
 
 - codediff.nvim for side-by-side diffs and history. I use it when my agent makes a lot of changes in the codebase.
 
@@ -353,7 +353,7 @@
 | `<leader>dh` | Shows the current file's history |
 | `<leader>dH` | Shows the repo history           |
 
-### 6.4 Lazygit  ·  ✓ Done
+### 6.4 Lazygit · ✓ Done
 
 - `;g` opens lazygit in a float through snacks.nvim, with the theme synced and the active border in the WarningMsg color.
 - Pressing `e` on a file closes lazygit and opens the file in the window it was launched from, through $NVIM and nvim --server --remote.
@@ -367,13 +367,13 @@
   - Mouse events are off and auto-fetch is off.
   - `C` in the files panel commits with commitizen (`git cz`).
 
-### 6.5 Links  ·  ✓ Done
+### 6.5 Links · ✓ Done
 
 - gitlinker.nvim: `:GitLink` copies a GitHub URL for the current line, or the selected range.
 
-## 7 AI  ·  ✓ Done
+## 7 AI · ✓ Done
 
-### 7.1 Copilot  ·  ✓ Done
+### 7.1 Copilot · ✓ Done
 
 - copilot.lua with auto-trigger on, enabled in Markdown and help too.
   - Notes and docs benefit from suggestions as much as code does.
@@ -390,11 +390,11 @@
 | `Alt-] / Alt-[` | Cycle suggestions        |
 | `<C-]>`         | Dismisses the suggestion |
 
-## 8 Agentic coding  ·  ✓ Done
+## 8 Agentic coding · ✓ Done
 
 These are small helpers for passing context from Neovim to an agent.
 
-### 8.1 Copy paths for agents  ·  ✓ Done
+### 8.1 Copy paths for agents · ✓ Done
 
 | KEYS         | ACTION                                                         | NOTES                                         |
 | ------------ | -------------------------------------------------------------- | --------------------------------------------- |
@@ -404,16 +404,16 @@ These are small helpers for passing context from Neovim to an agent.
 - Both show the copied text in a notification.
   - Pasting the path into an agent's prompt points it at the exact line.
 
-### 8.2 Helper keymaps  ·  ✓ Done
+### 8.2 Helper keymaps · ✓ Done
 
 | KEYS                  | ACTION                                                                                    | NOTES                                                                                                    |
 | --------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `<leader>cc (visual)` | Copies the selection as a Markdown code block with `filename="…"` and `line=…` attributes | The same format Inkdrop uses for code-block attributes. Short language names (`tsx`, `jsx`, `ts`, `js`). |
 | `<leader>j`           | Opens the project's `package.json` in a centered **80%** float. `q` or `Esc` closes it.   |                                                                                                          |
 
-## 9 C++ development  ·  ◐ Partial
+## 9 C++ development · ◐ Partial
 
-### 9.1 Prerequisites  ·  ✓ Done
+### 9.1 Prerequisites · ✓ Done
 
 - LLVM toolchain:
   - clang++: compiler.
@@ -425,7 +425,7 @@ These are small helpers for passing context from Neovim to an agent.
 - Use the existing system installations, without installing duplicates through Mason.
 - Support C++20 and C++23, respecting the project's standard.
 
-### 9.2 Language server  ·  ✓ Done
+### 9.2 Language server · ✓ Done
 
 - clangd through nvim-lspconfig, enabled with vim.lsp.enable.
 - Settings live in `after/lsp/clangd.lua`.
@@ -438,7 +438,7 @@ These are small helpers for passing context from Neovim to an agent.
 - Supports standalone C++ files without a compilation database.
   - Falls back to C++20 when no project configuration exists.
 
-### 9.3 C++ navigation  ·  ✓ Done
+### 9.3 C++ navigation · ✓ Done
 
 - clangd_extensions.nvim for additional clangd features.
 - Existing navigation shortcuts from 5.7 remain unchanged.
@@ -452,7 +452,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>ci` | Toggle inlay hints                |                      |
 | `<leader>cA` | Show the abstract syntax tree     |                      |
 
-### 9.4 Formatting and static analysis  ·  ✓ Done
+### 9.4 Formatting and static analysis · ✓ Done
 
 - conform.nvim uses `clang-format` for C, C++, Objective-C and Objective-C++.
 - Format on save follows section 5.6.
@@ -463,7 +463,7 @@ These are small helpers for passing context from Neovim to an agent.
   - Avoid duplicate diagnostics from separate linters.
 - Diagnostics use the existing configuration from 5.2.
 
-### 9.5 CMake integration  ·  ✓ Done
+### 9.5 CMake integration · ✓ Done
 
 - CMake-tools.nvim for project configuration, building and running.
 - Ninja as the default generator.
@@ -489,7 +489,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>ms` | Stop the running task             |                 |
 | `<leader>mq` | Close the build and run panes     |                 |
 
-### 9.6 Standalone files  ·  ✓ Done
+### 9.6 Standalone files · ✓ Done
 
 - Compile and run individual C++ files without requiring CMake.
   - Useful for exercises, experiments and small programs.
@@ -537,7 +537,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>dp` | Pause execution                  |                  |
 | `<leader>dx` | Clear all breakpoints            |                  |
 
-### 9.8 Testing  ·  ○ Planned
+### 9.8 Testing · ○ Planned
 
 - neotest with neotest-gtest for Google Test.
 - CTest support through the CMake integration.
@@ -557,7 +557,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>to` | Show test output              |       |
 | `<leader>tc` | Run CTest                     |       |
 
-### 9.9 C++ syntax and context  ·  ○ Planned
+### 9.9 C++ syntax and context · ○ Planned
 
 - nvim-treesitter-textobjects for structural editing.
 - nvim-treesitter-context keeps the enclosing function or class
@@ -574,7 +574,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>sa` | Swap argument with the next one     |                          |
 | `<leader>sA` | Swap argument with the previous one |                          |
 
-### 9.10 Snippets  ·  ○ Planned
+### 9.10 Snippets · ○ Planned
 
 - friendly-snippets through blink.cmp.
 - Custom C++ snippets live in `snippets/cpp.json`.
@@ -596,7 +596,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `cerr`   | Standard error          |
 | `test`   | Google Test case        |
 
-### 9.11 Code generation and refactoring  ·  ✓ Done
+### 9.11 Code generation and refactoring · ✓ Done
 
 - Keep `<leader>ca` for clangd refactorings, including moving an inline function body to the source file.
 - Use `clanger.nvim` to create classes, structs, enums and interfaces from project templates.
