@@ -120,6 +120,10 @@
 | `gt / gT`                         | Next / previous tab (Shift-Tab also goes to the previous tab)       |                                                     |
 | `ss / sv`                         | Split                                                               | Short, home-row window control.                     |
 | `sh sj sk sl`                     | Move between windows                                                | Short, home-row window control.                     |
+| `<C-Left>` / `<C-Right>`           | Decrease / increase the current window's width                       | 2 columns per press in normal mode.                 |
+| `<C-Up>` / `<C-Down>`              | Increase / decrease the current window's height                      | 2 lines per press in normal mode.                   |
+| `s=`                              | Equalize split sizes                                                 | Normal mode.                                       |
+| `sz`                              | Zoom the current window or restore the previous split layout          | Normal mode.                                       |
 | `<C-o> / <C-i>`                   | Jump backward / forward in the jump list                            |                                                     |
 | `<leader>o / <leader>O`           | Open a line below or above without continuing a comment (o<Esc>^Da) |                                                     |
 

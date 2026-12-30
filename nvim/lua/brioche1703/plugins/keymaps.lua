@@ -89,6 +89,9 @@ local function source_or_implementation()
 end
 
 local map = vim.keymap.set
+map("n", "sz", function()
+	Snacks.zen.zoom()
+end, { desc = "Toggle window zoom" })
 
 local dap = require("dap")
 local dapui = require("dapui")
