@@ -1,11 +1,12 @@
 ﻿[CmdletBinding(SupportsShouldProcess)]
 param(
-    [ValidateSet('Neovim','Lazygit','Git','PowerShell','Terminal')]
-    [string[]]$Only = @('Neovim','Lazygit','Git','PowerShell','Terminal'),
+    [ValidateSet('Neovim','Lazygit','Git','PowerShell','Terminal','Herdr')]
+    [string[]]$Only = @('Neovim','Lazygit','Git','PowerShell','Terminal','Herdr'),
     [string]$UserRoot = $HOME,
     [string]$LocalRoot = $env:LOCALAPPDATA,
     [string]$ProfilePath = $PROFILE.CurrentUserCurrentHost,
-    [string]$TerminalPath = (Join-Path $LocalRoot 'Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json')
+    [string]$TerminalPath = (Join-Path $LocalRoot 'Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json'),
+    [string]$RoamingRoot = $env:APPDATA
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -77,6 +78,9 @@ foreach ($component in $Only) {
                 Install-Entry $dir Junction "$root\lazygit"
             }
             Git { Install-GitSettings }
+            Herdr {
+                Install-Entry (Join-Path $RoamingRoot 'herdr\config.toml') HardLink "$root\herdr\config.toml"
+            }
             PowerShell {
                 if ($PSVersionTable.PSVersion.Major -lt 7 -and !$PSBoundParameters.ContainsKey('ProfilePath')) {
                     throw 'Run this installer with PowerShell 7 to configure the profile.'
