@@ -2,3 +2,16 @@ onboarding = false
 
 [terminal]
 default_shell = "pwsh.exe"
+
+[ui]
+status_indicators = "symbols"
+
+[ui.sound]
+enabled = true
+
+[ui.toast]
+delivery = "herdr"
+
+[theme]
+name = "kanagawa"
+auto_switch = false
