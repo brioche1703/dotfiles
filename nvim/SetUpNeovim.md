@@ -23,9 +23,9 @@
 - `ripgrep` and `fd`: back the text search and the file finder.
   \-`lazygit` and `git-delta`: the git UI and its diff renderer.
 
-### 0.3 Font  ·  ? Verify
+### 0.3 Font  ·  ✓ Done
 
-- A Nerd Font, Fira
+- Windows Terminal uses FiraCode Nerd Font by default.
   - Icons appear in the tabline, statusline, completion menu and file explorer, so a plain font shows boxes.
 
 ### 0.4 Git  ·  ✓ Done
