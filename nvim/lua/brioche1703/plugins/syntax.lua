@@ -50,6 +50,18 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+require("nvim-treesitter-textobjects").setup({
+	select = { lookahead = true },
+})
+
+require("treesitter-context").setup({
+	max_lines = 3,
+	on_attach = function(buf)
+		local ft = vim.bo[buf].filetype
+		return ft == "cpp" or ft == "cpp.doxygen"
+	end,
+})
+
 require("render-markdown").setup({
 	indent = { enabled = true, per_level = 2, skip_level = 1 },
 	code = { enabled = true, style = "full", highlight_inline = "RenderMarkdownCodeInline" },

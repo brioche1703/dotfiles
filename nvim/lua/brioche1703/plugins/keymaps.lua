@@ -93,6 +93,32 @@ map("n", "sz", function()
 	Snacks.zen.zoom()
 end, { desc = "Toggle window zoom" })
 
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("BriocheCppTextobjects", { clear = true }),
+	pattern = { "cpp", "cpp.doxygen" },
+	callback = function(event)
+		local select_object = require("nvim-treesitter-textobjects.select").select_textobject
+		local move = require("nvim-treesitter-textobjects.move")
+		local function bind(modes, key, action, capture, desc)
+			map(modes, key, function()
+				action(capture, "textobjects")
+			end, { buffer = event.buf, desc = desc })
+		end
+
+		for key, kind in pairs({ f = "function", c = "class", a = "parameter" }) do
+			local label = kind == "parameter" and "argument" or kind
+			local outer = "@" .. kind .. ".outer"
+			bind({ "x", "o" }, "a" .. key, select_object, outer, "Around " .. label)
+			bind({ "x", "o" }, "i" .. key, select_object, "@" .. kind .. ".inner", "Inside " .. label)
+		end
+		for key, kind in pairs({ f = "function", C = "class" }) do
+			local outer = "@" .. kind .. ".outer"
+			bind({ "n", "x", "o" }, "]" .. key, move.goto_next_start, outer, "Next " .. kind)
+			bind({ "n", "x", "o" }, "[" .. key, move.goto_previous_start, outer, "Previous " .. kind)
+		end
+	end,
+})
+
 local dap = require("dap")
 local dapui = require("dapui")
 

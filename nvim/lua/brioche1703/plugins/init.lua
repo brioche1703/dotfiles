@@ -33,6 +33,8 @@ vim.pack.add({
 	"https://github.com/folke/todo-comments.nvim",
 	"https://github.com/brenoprata10/nvim-highlight-colors",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
+	"https://github.com/nvim-treesitter/nvim-treesitter-context",
 	"https://github.com/stevearc/oil.nvim",
 	"https://github.com/folke/snacks.nvim",
 	"https://github.com/b0o/incline.nvim",

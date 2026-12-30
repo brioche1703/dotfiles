@@ -561,22 +561,20 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>to` | Show test output              |       |
 | `<leader>tc` | Run CTest                     |       |
 
-### 9.9 C++ syntax and context · ○ Planned
+### 9.9 C++ syntax and context · ✓ Done
 
 - nvim-treesitter-textobjects for structural editing.
 - nvim-treesitter-context keeps the enclosing function or class
   visible at the top of the window while scrolling.
   - Maximum 3 lines of context.
 
-| KEYS         | ACTION                              | NOTES                    |
-| ------------ | ----------------------------------- | ------------------------ |
-| `af / if`    | Around / inside function            | Visual and operator mode |
-| `ac / ic`    | Around / inside class               |                          |
-| `aa / ia`    | Around / inside argument            |                          |
-| `]f / [f`    | Next / previous function            |                          |
-| `]C / [C`    | Next / previous class               |                          |
-| `<leader>sa` | Swap argument with the next one     |                          |
-| `<leader>sA` | Swap argument with the previous one |                          |
+| KEYS      | ACTION                   | NOTES                    |
+| --------- | ------------------------ | ------------------------ |
+| `af / if` | Around / inside function | Visual and operator mode |
+| `ac / ic` | Around / inside class    |                          |
+| `aa / ia` | Around / inside argument |                          |
+| `]f / [f` | Next / previous function |                          |
+| `]C / [C` | Next / previous class    |                          |
 
 ### 9.10 Snippets · ○ Planned
 
