@@ -36,3 +36,8 @@ windows-terminal/state.json
 
 # Backups produced by install.ps1
 *.backup-*
+
+# Local terminal files retained for existing junctions
+/wezterm/
+*.orig
+/lazygit/state.yml

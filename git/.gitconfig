@@ -1,6 +1,3 @@
-[user]
-	name = brioche1703
-	email = kevin.meniel@gmail.com
 [init]
 	defaultBranch = main
 [core]
@@ -9,3 +6,7 @@
 	rebase = false
 [fetch]
 	prune = true
+[alias]
+	st = status
+	hist = log --graph --oneline --decorate --all --date-order
+	d = diff

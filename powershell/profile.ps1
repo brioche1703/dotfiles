@@ -26,3 +26,6 @@ function ll { Get-ChildItem -Force }
 function c { Clear-Host }
 function .. { Set-Location .. }
 function ... { Set-Location ../.. }
+
+Set-Alias -Name g -Value git
+Set-Alias -Name vim -Value nvim
