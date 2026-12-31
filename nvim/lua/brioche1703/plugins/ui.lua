@@ -31,6 +31,23 @@ require("which-key").setup({
 	},
 })
 
+-- Recover a missing leader trigger without intercepting which-key's replay of shortcuts.
+vim.api.nvim_create_autocmd("CursorHold", {
+	group = vim.api.nvim_create_augroup("BriocheWhichKey", { clear = true }),
+	callback = function(event)
+		if vim.fn.mode() ~= "n" or vim.fn.reg_recording() ~= "" or vim.fn.reg_executing() ~= "" then
+			return
+		end
+		if vim.fn.maparg("<leader>", "n") ~= "" then
+			return
+		end
+		local buffers = require("which-key.buf")
+		local opts = { buf = event.buf, mode = "n" }
+		buffers.clear(opts)
+		buffers.get(opts)
+	end,
+})
+
 require("tiny-cmdline").setup({
 	position = { x = "50%", y = "20%" },
 	native_dialogs = true,
