@@ -541,11 +541,13 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>dp` | Pause execution                  |                  |
 | `<leader>dx` | Clear all breakpoints            |                  |
 
-### 9.8 Testing · ○ Planned
+### 9.8 Testing · ✓ Done
 
 - neotest with neotest-gtest for Google Test.
 - CTest support through the CMake integration.
 - Discovers tests from the project's build directory.
+  - Name Google Test files `test_*.cpp` or `*_test.cpp`. Configure and build the test targets before running them.
+  - If a file belongs to multiple executables, select it in the summary and run `:ConfigureGtest`.
 - Test results appear in a summary panel.
 - Failed tests show diagnostics and captured output.
 - Supports debugging individual Google Tests.

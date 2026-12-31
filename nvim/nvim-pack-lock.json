@@ -70,6 +70,14 @@
       "rev": "e332261859814c307e72458222070f84b6d6f4e8",
       "src": "https://github.com/nvim-mini/mini.pairs"
     },
+    "neotest": {
+      "rev": "27bf921498043f7ecd821d6db68d05de244bbd02",
+      "src": "https://github.com/nvim-neotest/neotest"
+    },
+    "neotest-gtest": {
+      "rev": "9e8031a8751e0ecd7d673a7abc48671b66e3be85",
+      "src": "https://github.com/alfaix/neotest-gtest"
+    },
     "nvim-dap": {
       "rev": "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
       "src": "https://github.com/mfussenegger/nvim-dap"

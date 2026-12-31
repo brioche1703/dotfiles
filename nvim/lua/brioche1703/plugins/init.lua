@@ -28,6 +28,8 @@ vim.pack.add({
 	"https://github.com/Civitasv/cmake-tools.nvim",
 	"https://github.com/mfussenegger/nvim-dap",
 	"https://github.com/nvim-neotest/nvim-nio",
+	"https://github.com/nvim-neotest/neotest",
+	"https://github.com/alfaix/neotest-gtest",
 	"https://github.com/rcarriga/nvim-dap-ui",
 	"https://github.com/theHamsta/nvim-dap-virtual-text",
 	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
@@ -54,6 +56,7 @@ require("brioche1703.plugins.lsp")
 require("brioche1703.plugins.formatting")
 require("brioche1703.plugins.cmake")
 require("brioche1703.plugins.debug")
+require("brioche1703.plugins.testing")
 require("brioche1703.plugins.git")
 require("brioche1703.plugins.keymaps")
 

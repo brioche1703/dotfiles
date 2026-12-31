@@ -26,6 +26,7 @@ require("which-key").setup({
 		{ "<leader>c", group = "Code" },
 		{ "<leader>d", group = "Debug / Diff" },
 		{ "<leader>g", group = "Git" },
+		{ "<leader>t", group = "Test" },
 		{ "<leader>u", group = "UI" },
 		{ "<leader>y", group = "Copy" },
 	},
