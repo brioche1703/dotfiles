@@ -320,7 +320,7 @@
 | `<leader>f`           | Formats now                                                                        |                                          |
 | `<leader>cl`          | Shows LSP info                                                                     |                                          |
 
-## 6 Git · ◐ Partial
+## 6 Git · ✓ Done
 
 ### 6.1 Signs and blame · ✓ Done
 
@@ -334,10 +334,10 @@
 | `<leader>gs` | Stages the buffer, or unstages it if nothing is left to stage            |                                                                |
 | `<leader>gh` | Stages or unstages the hunk                                              |                                                                |
 
-### 6.2 Diff overlay · ◐ Partial
+### 6.2 Diff overlay · ✓ Done
 
-- mini.diff from my fork (brioche1703/mini.diff, branch feat/grouping).
-  - The fork groups changes into whole hunks, the way git diff shows them.
+- mini.diff uses the `feat/grouping` branch of `craftzdog/mini.diff`.
+  - `view.overlay_style = "hunk"` groups changes into whole hunks like `git diff`.
 
 | KEYS         | ACTION              |
 | ------------ | ------------------- |
@@ -415,7 +415,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `<leader>cc (visual)` | Copies the selection as a Markdown code block with `filename="…"` and `line=…` attributes | The same format Inkdrop uses for code-block attributes. Short language names (`tsx`, `jsx`, `ts`, `js`). |
 | `<leader>j`           | Opens the project's `package.json` in a centered **80%** float. `q` or `Esc` closes it.   |                                                                                                          |
 
-## 9 C++ development · ◐ Partial
+## 9 C++ development · ✓ Done
 
 ### 9.1 Prerequisites · ✓ Done
 
