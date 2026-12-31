@@ -576,7 +576,7 @@ These are small helpers for passing context from Neovim to an agent.
 | `]f / [f` | Next / previous function |                          |
 | `]C / [C` | Next / previous class    |                          |
 
-### 9.10 Snippets · ○ Planned
+### 9.10 Snippets · ✓ Done
 
 - friendly-snippets through blink.cmp.
 - Custom C++ snippets live in `snippets/cpp.json`.

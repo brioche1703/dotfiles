@@ -1,0 +1,50 @@
+{
+    "Main function": {
+        "prefix": "main",
+        "body": ["int main()", "{", "    $0", "    return 0;", "}"]
+    },
+    "Include system header": {
+        "prefix": "inc",
+        "body": "#include <${1:iostream}>$0"
+    },
+    "Include local header": {
+        "prefix": "incl",
+        "body": "#include \"${1:header.h}\"$0"
+    },
+    "Class declaration": {
+        "prefix": "class",
+        "body": ["class ${1:ClassName}", "{", "public:", "    $2", "", "private:", "    $0", "};"]
+    },
+    "Struct declaration": {
+        "prefix": "struct",
+        "body": ["struct ${1:StructName}", "{", "    $0", "};"]
+    },
+    "Namespace": {
+        "prefix": "ns",
+        "body": ["namespace ${1:Name}", "{", "    $0", "}"]
+    },
+    "Indexed for loop": {
+        "prefix": "for",
+        "body": ["for (int ${1:i} = ${2:0}; $1 < ${3:count}; ++$1)", "{", "    $0", "}"]
+    },
+    "Range-based for loop": {
+        "prefix": "forr",
+        "body": ["for (const auto& ${1:item} : ${2:items})", "{", "    $0", "}"]
+    },
+    "Lambda expression": {
+        "prefix": "lambda",
+        "body": ["[$1]($2)", "{", "    $0", "}"]
+    },
+    "Standard output": {
+        "prefix": "cout",
+        "body": "std::cout << ${1:value} << '\\n';$0"
+    },
+    "Standard error": {
+        "prefix": "cerr",
+        "body": "std::cerr << ${1:message} << '\\n';$0"
+    },
+    "Google Test case": {
+        "prefix": "test",
+        "body": ["TEST(${1:SuiteName}, ${2:TestName})", "{", "    $0", "}"]
+    }
+}

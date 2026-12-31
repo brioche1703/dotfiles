@@ -17,6 +17,7 @@ vim.pack.add({
 	"https://github.com/zbirenbaum/copilot.lua",
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/nvim-mini/mini.pairs",
+	"https://github.com/rafamadriz/friendly-snippets",
 	{ src = "https://github.com/Saghen/blink.cmp", version = vim.version.range("^1") },
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
