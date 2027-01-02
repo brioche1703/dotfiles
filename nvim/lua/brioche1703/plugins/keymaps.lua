@@ -20,6 +20,10 @@ vim.keymap.set("n", "[[", function()
 	jump_word(-1)
 end, { desc = "Previous word occurrence" })
 
+vim.keymap.set({ "n", "x", "o" }, ";j", function()
+	require("flash").jump()
+end, { desc = "Flash jump" })
+
 local function picker(key, source, desc, opts)
 	vim.keymap.set("n", key, function()
 		Snacks.picker[source](opts)

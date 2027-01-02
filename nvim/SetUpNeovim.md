@@ -217,6 +217,12 @@
 | `h`  | Goes to the parent directory                      |                                                       |
 | `q`  | Closes oil                                        |                                                       |
 
+### 3.3 Motion / Jump · ✓ Done
+
+- [folke/flash.nvim](https://github.com/folke/flash.nvim)
+- Press `;j`, type part of the target, then press its label to jump there. Works in Normal, Visual and Operator-pending modes.
+- Use `/` or `?` to search beyond the current screen. Press a Flash label to select a visible match or Enter to accept the current match.
+
 ## 4. Syntax · ✓ Done
 
 ### 4.1 Treesitter · ✓ Done

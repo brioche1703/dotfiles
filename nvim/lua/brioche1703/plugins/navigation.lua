@@ -1,3 +1,10 @@
+require("flash").setup({
+	modes = {
+		search = { enabled = true },
+		char = { enabled = false },
+	},
+})
+
 require("oil").setup({
 	default_file_explorer = true,
 	columns = { "icon", "permissions", "size", "mtime" },

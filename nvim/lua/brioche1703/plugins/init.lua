@@ -39,6 +39,7 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
 	"https://github.com/nvim-treesitter/nvim-treesitter-context",
 	"https://github.com/stevearc/oil.nvim",
+	"https://github.com/folke/flash.nvim",
 	"https://github.com/folke/snacks.nvim",
 	"https://github.com/b0o/incline.nvim",
 	"https://github.com/nvim-lualine/lualine.nvim",
